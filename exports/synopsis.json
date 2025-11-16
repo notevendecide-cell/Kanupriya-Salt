@@ -1,0 +1,89 @@
+{
+  "metadata": {
+    "title": "Multi-Linux Server Hardening with Salt",
+    "author": "Kanupriya Vishwakarma",
+    "student_id": "B2255R10106221",
+    "degree": "Bachelor of Technology in Computer Science and Engineering",
+    "semester": "7th Semester",
+    "university": "AKS University, Satna (M.P.)",
+    "department": "Computer Science & Engineering",
+    "guide_hod": "Dr. Chandra Shekhar Gautam",
+    "total_pages": 11,
+    "submission_type": "Project Synopsis Report"
+  },
+  "toc": [
+    {"sno": 1, "topic": "Abstract", "page": 1},
+    {"sno": 2, "topic": "Introduction", "page": 2},
+    {"sno": 3, "topic": "Objectives", "page": 3},
+    {"sno": 4, "topic": "Feasibility Study", "page": 4},
+    {"sno": 5, "topic": "Modules of Project", "page": 5},
+    {"sno": 6, "topic": "Hardware & Software Requirements", "page": 6},
+    {"sno": 7, "topic": "Project Planning", "page": 7},
+    {"sno": 8, "topic": "Future Scope", "page": 8},
+    {"sno": 9, "topic": "References", "page": 9}
+  ],
+  "sections": {
+    "abstract": "This project aims to automate Linux server hardening using Salt (SaltStack), with a primary focus on SUSE Linux Enterprise Server (SLES) and openSUSE environments. Hardening tasks such as disabling unnecessary services, configuring AppArmor, applying firewalld rules, automating updates via zypper, and enforcing strong authentication policies are implemented using Salt states. With Salt’s master–minion architecture, these tasks can be applied consistently across multiple servers, including heterogeneous environments (Ubuntu, CentOS, RHEL). This approach ensures repeatability, scalability, and centralized security management, aligning servers with industry security benchmarks (CIS/NIST). The goal is to provide an enterprise-ready solution that minimizes vulnerabilities and strengthens infrastructure security in real-world deployments.",
+    "introduction": "SUSE Linux is widely adopted in enterprises for its stability, support, and cloud readiness. However, maintaining secure configurations across many SUSE servers is a challenge if performed manually. SaltStack, with its event-driven automation and configuration management, addresses this issue by defining hardening policies as code (Salt states). Through Salt, administrators can control multiple servers at once, ensuring consistent application of hardening rules such as SSH restrictions, AppArmor enforcement, zypper-based patching, and firewalld configuration. This project leverages Salt’s master–minion setup to secure not only SUSE Linux servers but also multi-distro environments, making the solution flexible for hybrid enterprises. The result is a cross-platform but SUSE-centric automation framework that improves compliance, reduces misconfiguration risks, and accelerates secure system provisioning.",
+    "objectives": [
+      "Automate SUSE Linux hardening tasks using Salt states and formulas.",
+      "Implement AppArmor policies for process-level access control.",
+      "Configure SSH security by disabling root login, enforcing key-based authentication, and limiting access.",
+      "Manage firewalld rules to restrict unnecessary ports and services.",
+      "Automate zypper-based patching and updates for SUSE Linux systems.",
+      "Extend the framework for multi-distro compatibility (Ubuntu, CentOS, RHEL).",
+      "Align with CIS benchmarks and NIST guidelines for compliance.",
+      "Deliver a scalable, reusable, and centrally managed solution for enterprise deployments."
+    ],
+    "feasibility": {
+      "technical": "Salt works seamlessly with SUSE through SSH and supports zypper, AppArmor, and firewalld modules. The same states can be adapted for other Linux distributions, making it cross-platform.",
+      "economic": "Both SUSE (community edition) and Salt are open-source, minimizing licensing costs. Enterprise editions can integrate with SUSE Manager + Salt for large-scale automation.",
+      "operational": "Centralized Salt master ensures consistent policies across many servers, reducing administrative workload and human error.",
+      "time": "With modular Salt states (SSH, AppArmor, zypper updates, firewall), the solution can be built and tested within academic timelines while leaving room for future scaling."
+    },
+    "modules": [
+      "Access & Authentication Module — Configure SSH, disable root login, enforce sudo restrictions, and set password complexity.",
+      "AppArmor Module — Apply mandatory access control profiles for critical services.",
+      "Patch Management Module — Automate system updates and patches using zypper.",
+      "Service Management Module — Disable insecure daemons (Telnet, FTP) and secure system services via systemd.",
+      "Firewall & Network Module — Automate firewalld configuration, restrict unused ports, and enforce secure access.",
+      "Logging & Auditing Module — Enable journald/syslog, configure log rotation, and set up audit policies.",
+      "Compliance Module — Validate servers against CIS benchmarks using Salt formulas."
+    ],
+    "requirements": {
+      "hardware": [
+        {"component": "Processor", "min": "Intel i3 or higher / Equivalent AMD"},
+        {"component": "RAM", "min": "4 GB minimum (8 GB recommended for VMs)"},
+        {"component": "Hard Disk", "min": "20 GB free space"},
+        {"component": "Monitor", "min": "1024×768 resolution or higher"},
+        {"component": "Input Devices", "min": "Standard Keyboard and Mouse"},
+        {"component": "Internet Connection", "min": "Stable broadband with SSH access"}
+      ],
+      "software": [
+        {"category": "Operating System", "value": "openSUSE Leap / SUSE Linux Enterprise Server"},
+        {"category": "Server", "value": "Salt Master + Minion Architecture"},
+        {"category": "Programming Language / Framework", "value": "YAML (for Salt states)"},
+        {"category": "Frontend Technologies", "value": "Not Applicable (CLI/Automation Project)"},
+        {"category": "Database", "value": "Not Required (Optional: Syslog/ELK for logs)"},
+        {"category": "IDE / Editor", "value": "Visual Studio Code / Vim / Nano"},
+        {"category": "Other Tools", "value": "Zypper, firewalld, AppArmor, Git, OpenSCAP (optional)"}
+      ]
+    },
+    "planning": [
+      "Week 1–2: Requirement gathering, baseline checklist preparation, multi-Linux testbed setup.",
+      "Week 3–4: Develop Salt states for SSH, sudo, and service hardening.",
+      "Week 5: Add firewall and patch management modules.",
+      "Week 6: Integrate logging, auditing, and compliance modules.",
+      "Week 7: Multi-server testing, debugging, and performance evaluation.",
+      "Week 8: Documentation, final validation, and project submission."
+    ],
+    "future_scope": "The project can be extended to integrate with SUSE Manager, combining Salt-based automation with enterprise lifecycle management. Multi-cloud integration (AWS EC2 with SLES, Azure, GCP) can enable automated hardening at provisioning time. Enhancements include integrating OpenSCAP or Lynis for vulnerability scanning, adding real-time monitoring with ELK/Grafana, and creating Salt event-driven reactors for auto-remediation of threats. Long-term extensions may adopt policy-as-code frameworks for continuous compliance and use AI/ML for anomaly detection and predictive security. This would transform the solution into a complete DevSecOps security automation platform for SUSE-centric enterprises.",
+    "references": [
+      "SUSE Documentation. (2025). SUSE Linux Enterprise Server Security Guide. https://documentation.suse.com",
+      "Salt Project. (2025). SaltStack Documentation. https://docs.saltproject.io",
+      "Center for Internet Security. (2025). CIS Linux Benchmarks. https://www.cisecurity.org",
+      "OpenSCAP Project. (2025). Automated Security Compliance Tools. https://www.open-scap.org",
+      "NIST. (2024). Linux Security and Hardening Guidelines. https://csrc.nist.gov"
+    ]
+  }
+}

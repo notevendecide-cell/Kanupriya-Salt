@@ -1,0 +1,17 @@
+{% set ssh = pillar.get('hardening', {}).get('ssh', {}) %}
+{% set permit_root_login = ssh.get('permit_root_login', 'no') %}
+{% set password_auth = 'yes' if ssh.get('password_auth', True) else 'no' %}
+{% set allow_groups = ssh.get('allow_groups', []) %}
+
+Port 22
+Protocol 2
+PermitRootLogin {{ permit_root_login }}
+PasswordAuthentication {{ password_auth }}
+PubkeyAuthentication yes
+ChallengeResponseAuthentication no
+UsePAM yes
+X11Forwarding no
+ClientAliveInterval 300
+ClientAliveCountMax 2
+LoginGraceTime 30
+{% if allow_groups %}AllowGroups {{ allow_groups | join(' ') }}{% endif %}

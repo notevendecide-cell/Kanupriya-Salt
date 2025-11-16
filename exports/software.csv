@@ -1,0 +1,8 @@
+Category,Software / Technology
+Operating System,"openSUSE Leap / SUSE Linux Enterprise Server"
+Server,"Salt Master + Minion Architecture"
+Programming Language / Framework,"YAML (for Salt states)"
+Frontend Technologies,"Not Applicable (CLI/Automation Project)"
+Database,"Not Required (Optional: Syslog/ELK for logs)"
+IDE / Editor,"Visual Studio Code / Vim / Nano"
+Other Tools,"Zypper, firewalld, AppArmor, Git, OpenSCAP (optional)"
